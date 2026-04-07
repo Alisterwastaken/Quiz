@@ -1,0 +1,26 @@
+{
+  "name": "online-quiz-app",
+  "version": "1.0.0",
+  "description": "Express + Axios quiz website using Open Trivia DB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "axios",
+    "quiz",
+    "opentdb"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.9.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

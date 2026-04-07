@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Quiz</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Quiz Time</h1>
+        <p class="subtitle">
+          Questions: <strong><%= settings.amount %></strong>
+        </p>
+
+        <form id="quiz-form">
+          <% questions.forEach((q) => { %>
+          <article class="question-block">
+            <h2>Q<%= q.id %>. <%= q.question %></h2>
+            <p class="meta"><%= q.category %> • <%= q.difficulty %></p>
+
+            <div class="options">
+              <% q.options.forEach((option) => { %>
+              <label>
+                <input type="radio" name="q-<%= q.id %>" value="<%= option %>" required />
+                <span><%= option %></span>
+              </label>
+              <% }) %>
+            </div>
+
+            <input type="hidden" name="answer-<%= q.id %>" value="<%= q.correctAnswer %>" />
+          </article>
+          <% }) %>
+
+          <div class="button-row">
+            <button type="submit">Submit Answers</button>
+            <a href="/" class="ghost-btn">Create New Quiz</a>
+          </div>
+        </form>
+
+        <section id="result" class="result hidden"></section>
+      </section>
+    </main>
+
+    <script>
+      const quizForm = document.getElementById("quiz-form");
+      const resultBox = document.getElementById("result");
+
+      quizForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(quizForm);
+        let total = 0;
+        let score = 0;
+
+        for (const [key, value] of formData.entries()) {
+          if (!key.startsWith("answer-")) continue;
+          total += 1;
+          const questionId = key.replace("answer-", "");
+          const chosen = formData.get(`q-${questionId}`);
+          if (chosen === value) score += 1;
+        }
+
+        const percent = Math.round((score / total) * 100);
+
+        resultBox.classList.remove("hidden");
+        resultBox.innerHTML = `
+          <h3>Your Score: ${score} / ${total}</h3>
+          <p>${percent}% correct</p>
+        `;
+
+        resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    </script>
+  </body>
+</html>

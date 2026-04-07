@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Quiz Builder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Online Quiz</h1>
+        <p class="subtitle">Create a custom quiz powered by Open Trivia DB.</p>
+
+        <% if (error) { %>
+        <p class="alert"><%= error %></p>
+        <% } %>
+
+        <form action="/quiz" method="get" class="form-grid">
+          <label for="amount">Number of Questions</label>
+          <input
+            id="amount"
+            name="amount"
+            type="number"
+            min="1"
+            max="50"
+            value="<%= selected.amount %>"
+            required
+          />
+
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Any Category</option>
+            <% categories.forEach((cat) => { %>
+            <option value="<%= cat.id %>" <%= String(cat.id) === String(selected.category) ? 'selected' : '' %>>
+              <%= cat.name %>
+            </option>
+            <% }) %>
+          </select>
+
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty">
+            <option value="">Any Difficulty</option>
+            <option value="easy" <%= selected.difficulty === 'easy' ? 'selected' : '' %>>Easy</option>
+            <option value="medium" <%= selected.difficulty === 'medium' ? 'selected' : '' %>>Medium</option>
+            <option value="hard" <%= selected.difficulty === 'hard' ? 'selected' : '' %>>Hard</option>
+          </select>
+
+          <label for="type">Question Type</label>
+          <select id="type" name="type">
+            <option value="">Any Type</option>
+            <option value="multiple" <%= selected.type === 'multiple' ? 'selected' : '' %>>Multiple Choice</option>
+            <option value="boolean" <%= selected.type === 'boolean' ? 'selected' : '' %>>True / False</option>
+          </select>
+
+          <button type="submit">Start Quiz</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
